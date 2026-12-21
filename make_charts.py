@@ -101,6 +101,62 @@ def main():
     ax.legend(frameon=False)
     save(fig, "4_india_minus_bangladesh_gap.png")
 
+    # 5. The bridge: volume against the price and conversion residual
+    import datetime
+    import matplotlib.dates as mdates
+
+    with open(os.path.join(HERE, "outputs", "annual_bridge.csv"), encoding="utf-8") as fh:
+        bridge_rows = [r for r in csv.DictReader(fh) if r["year"] >= "2018"]
+    years = [int(r["year"]) for r in bridge_rows]
+    volume = [float(r["volume_logpoints"]) for r in bridge_rows]
+    residual = [float(r["residual_logpoints"]) for r in bridge_rows]
+    total = [float(r["nominal_logpoints"]) for r in bridge_rows]
+
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    ax.bar([y - 0.18 for y in years], volume, width=0.34, color=COLORS["Bangladesh"],
+           label="Real output (constant 2015 US$)")
+    ax.bar([y + 0.18 for y in years], residual, width=0.34, color=COLORS["Sri Lanka"],
+           label="Price and conversion residual")
+    ax.scatter(years, total, s=48, color="#333333", zorder=3, marker="D", label="Total change")
+    ax.axhline(0, color="#333333", linewidth=1)
+    ax.set_xticks(years)
+    ax.set_title("What moved the Bangladesh-India ratio, 2018 to 2025")
+    ax.set_xlabel("World Bank year label")
+    ax.set_ylabel("Change in log ratio, points")
+    ax.grid(alpha=0.25)
+    ax.legend(frameon=False, fontsize=9)
+    save(fig, "5_growth_bridge.png")
+
+    # 6. The two 2020 labels share three months
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    bars = [
+        ("India", 0, datetime.date(2019, 4, 1), datetime.date(2020, 3, 31), "2019"),
+        ("India", 0, datetime.date(2020, 4, 1), datetime.date(2021, 3, 31), "2020"),
+        ("Bangladesh", 1, datetime.date(2019, 7, 1), datetime.date(2020, 6, 30), "2020"),
+        ("Bangladesh", 1, datetime.date(2020, 7, 1), datetime.date(2021, 6, 30), "2021"),
+    ]
+    for country, row, start, end, label in bars:
+        ax.barh(row, (end - start).days, left=start, height=0.42,
+                color=COLORS[country], alpha=0.85 if label == "2020" else 0.35)
+        middle = start + (end - start) / 2
+        ax.text(middle, row, "labelled " + label, ha="center", va="center",
+                color="white" if label == "2020" else "#333333", fontsize=9)
+    ax.axvspan(datetime.date(2020, 4, 1), datetime.date(2020, 6, 30),
+               color="#666666", alpha=0.18)
+    ax.annotate("April to June 2020: the only months\nthe two 2020 labels share",
+                xy=(datetime.date(2020, 5, 15), 0.5), xytext=(datetime.date(2019, 7, 10), -0.6),
+                fontsize=9, color="#333333",
+                arrowprops={"arrowstyle": "->", "color": "#666666"})
+    ax.set_xlim(datetime.date(2019, 7, 1), datetime.date(2021, 3, 31))
+    ax.set_ylim(-1.0, 1.6)
+    ax.set_yticks([0, 1], ["India", "Bangladesh"])
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    ax.set_title("The fiscal years behind the 2020 comparison")
+    ax.set_xlabel("Calendar time covered by each annual observation")
+    ax.grid(axis="x", alpha=0.25)
+    save(fig, "6_fiscal_year_overlap.png")
+
 
 if __name__ == "__main__":
     main()
