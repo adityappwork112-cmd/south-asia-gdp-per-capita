@@ -16,7 +16,7 @@ In constant 2015 US dollars it never happened. India is ahead in every year from
 
 At purchasing power parity it did not happen either. India is ahead in every year from 1990, the first year this series covers, through 2025, when the figures are 11,825 and 10,154.
 
-So the crossing exists in one unit and disappears in the other two. The current-dollar line is a ratio of two things: real output and the price of a country's currency. The 2020 move shows which of the two did the work. India's current-dollar figure fell from 2,041 to 1,907 while Bangladesh's rose from 2,130 to 2,249. In constant 2015 dollars India's figure fell much less, from 1,936 to 1,807, and Bangladesh's rose from 1,564 to 1,605. The larger part of the swing is in the dollar conversion, not in the volume of output.
+So the crossing exists in one unit and disappears in the other two. The current-dollar line is a ratio of two things: real output and the price of a country's currency. The 2020 move shows which of the two did most of the work. India's current-dollar figure fell from 2,041 to 1,907 while Bangladesh's rose from 2,130 to 2,249. In constant 2015 dollars India's figure fell much less, from 1,936 to 1,807, and Bangladesh's rose from 1,564 to 1,605. Taking logs of the ratio so that the two parts add up to the whole, the ratio rose 12.25 points that year: 9.48 points from relative real output, and the remaining 2.77 from prices and the dollar conversion. About three quarters of the 2020 move is therefore real output, and about a quarter is the conversion.
 
 The series here are World Bank national accounts data. They are the same numbers the reports were based on. What changes between them is the unit, not the underlying collection.
 
