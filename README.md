@@ -2,6 +2,8 @@
 
 Aditya Patil, Bengaluru
 
+**PDF:** [Aditya Patil - South Asia GDP.pdf](<Aditya Patil - South Asia GDP.pdf>). Five pages, same numbers as here, with the four charts.
+
 ## The question
 
 Bangladesh passed India on GDP per capita in the late 2010s. That was reported widely at the time. The question here is whether it is a reversal in living standards or a movement in dollar prices, and the World Bank series answer it cleanly because they carry the same countries in three different units.
