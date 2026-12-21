@@ -14,6 +14,9 @@ DATA = os.path.join(HERE, "data")
 CHARTS = os.path.join(HERE, "charts")
 
 COLORS = {"India": "#1f4e79", "Bangladesh": "#0f7b3f", "Sri Lanka": "#a03a1f"}
+# The three country charts carry India and Bangladesh only; Sri Lanka is a
+# control series and lives in outputs/sri_lanka.csv.
+PLOTTED = ("India", "Bangladesh")
 
 
 def load():
@@ -46,7 +49,7 @@ def main():
 
     # 1. Current US dollars: the crossing
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    for country in COLORS:
+    for country in PLOTTED:
         x, y = series(rows, country, "gdp_pc_current_usd")
         ax.plot(x, y, color=COLORS[country], linewidth=2, label=country)
     ax.axvline(2019, color="#666666", linestyle="--", linewidth=1)
@@ -61,7 +64,7 @@ def main():
 
     # 2. Constant 2015 dollars: no crossing
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    for country in COLORS:
+    for country in PLOTTED:
         x, y = series(rows, country, "gdp_pc_constant_2015_usd")
         ax.plot(x, y, color=COLORS[country], linewidth=2, label=country)
     ax.set_title("GDP per capita in constant 2015 US dollars, 1987 to 2025")
@@ -73,7 +76,7 @@ def main():
 
     # 3. PPP dollars: no crossing
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    for country in COLORS:
+    for country in PLOTTED:
         x, y = series(rows, country, "gdp_pc_ppp_intl_usd")
         ax.plot(x, y, color=COLORS[country], linewidth=2, label=country)
     ax.set_title("GDP per capita at purchasing power parity, 1990 to 2025")

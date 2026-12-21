@@ -2,7 +2,7 @@
 
 Aditya Patil, Bengaluru
 
-**PDF:** [Aditya Patil - South Asia GDP.pdf](<Aditya Patil - South Asia GDP.pdf>). Five pages, same numbers as here, with four of the charts. It was built before the correction recorded at the end of this file, so this page is the current version.
+**PDF:** [Aditya Patil - South Asia GDP.pdf](<Aditya Patil - South Asia GDP.pdf>). Seven pages, same numbers as here, with all six charts.
 
 ## The question
 
@@ -36,6 +36,8 @@ The first term is volume, the second is the local deflator, and the third is the
 
 The implied conversion rate from these two series, C/U, matches the World Bank's own alternative conversion factor (PA.NUS.ATLS) to six decimals in every year of the pull, which is the check that the identity is being applied to consistent data.
 
+Sri Lanka shows the same mechanism outside the comparison. In 2023 its current-dollar figure rose 14.1% while its constant-dollar figure fell 1.4%: a sign reversal that only prices and the currency can produce. That year is in `outputs/sri_lanka.csv` and is not drawn on the country charts.
+
 ## The calendar problem
 
 The two observations labelled 2020 do not cover the same twelve months. India's fiscal year ends in March and Bangladesh's in June, and the World Bank assigns a fiscal year to the calendar year containing most of it, so India's 2020 is April 2020 to March 2021 and Bangladesh's 2020 is July 2019 to June 2020. They share April, May and June 2020, three months.
@@ -53,6 +55,7 @@ A crude way to see the size of the problem is to weight India's 2020 level towar
 - `test_bridge.py` the checks behind every number quoted above
 - `queries.sql` the comparisons above as SQL, including the crossing years and the count of years Bangladesh is ahead in each unit
 - `make_charts.py` builds the six charts
+- `build_pdf.py` builds the PDF from the charts and the bridge tables
 - `charts/` the charts
 - `outputs/` annual bridge, timing scenarios, the revision each year would need to tie, the Sri Lanka control and the residual split
 - `sources.md` exact API URLs, pull dates and the fiscal-year note
@@ -65,6 +68,7 @@ python3 check_values.py
 python3 bridge.py
 python3 -m unittest -v test_bridge
 python3 make_charts.py
+python3 build_pdf.py
 ```
 
 No dependencies beyond the standard library and matplotlib.
